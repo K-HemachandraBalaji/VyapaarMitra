@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block page %}dashboard{% endblock %}
+{% block bodyattrs %} data-name="{{ vendor.name }}" data-shop="{{ vendor.shop_name }}"{% endblock %}
+{% block body %}
+<header class="top">
+  <div><a class="brand" href="/dashboard">VyapaarMitra</a><span class="shop">{{ vendor.shop_name }}</span></div>
+  <div class="top-actions">
+    <select id="langSel" class="in sm" aria-label="Language"><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="en">English</option></select>
+    <button class="btn ghost-light sm" id="helpBtn" data-i18n="help">Help</button>
+    <button class="btn ghost-light sm" id="logoutBtn" data-i18n="logout">Log out</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card assistant" id="assistant">
+    <div class="assist-head"><h2 data-i18n="sec_voice">Voice assistant</h2><span id="aStatus" class="status" data-state="idle" role="status"></span></div>
+    <div class="assist-body">
+      <button id="aMic" class="mic big" data-i18n-title="tap_speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V22h1.5v-3.04A7.5 7.5 0 0 0 19.5 11.5z"/></svg></button>
+      <div class="assist-main">
+        <p class="muted" data-i18n="a_hint">Tap the big microphone and speak.</p>
+        <div id="aTranscript" class="transcript" hidden></div>
+        <div id="aReply" class="reply" hidden aria-live="polite"></div>
+        <div id="aConfirm" class="confirm-card" hidden></div>
+        <div class="row typebox"><input id="aText" class="in" data-i18n-ph="a_placeholder" autocomplete="off" maxlength="300"><button id="aSend" class="btn primary" data-i18n="send">Send</button></div>
+        <p class="tts-note" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card toolbar">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-range="today" data-i18n="tab_today">Today</button>
+      <button class="tab" data-range="week" data-i18n="tab_week">This week</button>
+      <button class="tab" data-range="month" data-i18n="tab_month">This month</button>
+      <button class="tab" data-range="custom" data-i18n="tab_custom">Choose dates</button>
+    </div>
+    <div id="customBox" class="row" hidden>
+      <label class="fld inline"><span data-i18n="from">From</span><input type="date" id="dFrom" class="in"></label>
+      <label class="fld inline"><span data-i18n="to">To</span><input type="date" id="dTo" class="in"></label>
+      <button class="btn primary" id="applyCustom" data-i18n="apply">Apply</button>
+    </div>
+    <p class="muted" id="periodLabel"></p>
+  </section>
+
+  <section id="cards" class="stats" aria-live="polite"></section>
+  <p class="note" data-i18n="c_note"></p>
+  <p class="note" data-i18n="outstanding_note"></p>
+  <details class="card profit-how"><summary data-i18n="profit_how_title">How is profit estimated?</summary><p data-i18n="profit_how"></p>
+    <label class="check"><input type="checkbox" id="inclPurch"> <span data-i18n="incl_purchases">Also subtract purchases</span></label></details>
+
+  <section class="two">
+    <div class="card"><h2 data-i18n="glance_title">Daily, weekly, monthly</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th data-i18n="th_period">Period</th><th data-i18n="th_sales">Sales</th><th data-i18n="th_expenses">Expenses</th><th data-i18n="th_profit">Profit</th><th data-i18n="th_received">Received</th></tr></thead><tbody id="glance"></tbody></table></div></div>
+    <div class="card"><h2 data-i18n="ch_split">How money came in</h2><div class="chart small"><canvas id="pieChart"></canvas></div></div>
+  </section>
+  <section class="card"><h2 data-i18n="sec_charts">Sales and expenses</h2><div class="chart"><canvas id="barChart"></canvas></div><p id="chartNote" class="note" hidden>Charts need an internet connection (Chart.js).</p></section>
+
+  <section class="card" id="recent">
+    <div class="row between wrap-r"><h2 data-i18n="sec_recent">Recent transactions</h2>
+      <div class="row"><input id="txSearch" class="in" type="search" data-i18n-ph="search" aria-label="Search">
+        <select id="txType" class="in"><option value="" data-i18n="all_types">All types</option>
+          <option value="cash_sale" data-i18n="tx_cash_sale"></option><option value="upi_sale" data-i18n="tx_upi_sale"></option><option value="credit_sale" data-i18n="tx_credit_sale"></option>
+          <option value="credit_repayment" data-i18n="tx_credit_repayment"></option><option value="expense" data-i18n="tx_expense"></option><option value="purchase" data-i18n="tx_purchase"></option></select></div></div>
+    <div class="scroll"><table class="tbl tx"><thead><tr><th data-i18n="th_date">Date</th><th data-i18n="th_type">Type</th><th data-i18n="th_detail">Details</th><th data-i18n="th_amount">Amount</th><th></th></tr></thead><tbody id="txBody"></tbody></table></div>
+  </section>
+
+  <section class="card" id="khata">
+    <h2 data-i18n="sec_khata">Customer Khata Book</h2>
+    <div class="row wrap-r"><input id="custSearch" class="in grow" type="search" data-i18n-ph="search" aria-label="Search customers"></div>
+    <div id="custList" class="cust-list"></div>
+    <details class="add-cust"><summary data-i18n="add_customer">Add customer</summary>
+      <div class="row"><input id="newCustName" class="in" data-i18n-ph="cust_name" maxlength="60"><input id="newCustMobile" class="in" inputmode="numeric" data-i18n-ph="cust_mobile" maxlength="14"><button id="addCustBtn" class="btn primary" data-i18n="add_customer">Add</button></div></details>
+  </section>
+
+  <section class="card" id="reports">
+    <h2 data-i18n="sec_reports">Reports</h2>
+    <div class="row wrap-r"><button class="btn primary" id="dailyBtn" data-i18n="daily_close">Daily closing report</button>
+      <button class="btn ghost" id="expCsv" data-i18n="export_csv">Download CSV</button><button class="btn ghost" id="expPdf" data-i18n="export_pdf">Download PDF</button>
+      <button class="btn ghost" id="printBtn" data-i18n="print">Print</button></div>
+  </section>
+
+  <section class="card" id="helpSec"><h2 data-i18n="sec_help">What can I say?</h2>
+    <ul class="help"><li data-i18n="help_1"></li><li data-i18n="help_2"></li><li data-i18n="help_3"></li><li data-i18n="help_4"></li><li data-i18n="help_5"></li><li data-i18n="help_6"></li><li data-i18n="help_7"></li><li data-i18n="help_8"></li></ul></section>
+</main>
+
+<dialog id="ledgerDlg" class="dlg">
+  <div id="ledgerHead"></div>
+  <div class="row wrap-r"><button class="btn ghost" id="stmtLink" data-i18n="statement">Statement</button><button class="btn ghost" id="remindBtn" data-i18n="reminder">Send reminder</button></div>
+  <h4 data-i18n="repay_title">Record a repayment</h4>
+  <div class="row"><input id="repAmt" class="in" inputmode="decimal" data-i18n-ph="amount" maxlength="12">
+    <select id="repMethod" class="in"><option value="cash" data-i18n="m_cash"></option><option value="upi" data-i18n="m_upi"></option></select>
+    <button class="btn primary" id="repBtn" data-i18n="record_repay">Record repayment</button></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th data-i18n="th_date">Date</th><th data-i18n="th_detail">Details</th><th data-i18n="th_amount">Amount</th><th data-i18n="l_balance">Balance</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+  <div class="row end"><button class="btn ghost" data-close data-i18n="close">Close</button></div>
+</dialog>
+
+<dialog id="rcpDlg" class="dlg small">
+  <h3 data-i18n="rcp_title">Receipt</h3>
+  <label class="check"><input type="radio" name="rtype" value="normal" checked> <span data-i18n="rcp_normal">Normal receipt</span></label>
+  <label class="check"><input type="radio" name="rtype" value="gst"> <span data-i18n="rcp_gst">GST tax invoice</span></label>
+  <p id="rcpNote" class="note"></p>
+  <div id="gstBox" hidden>
+    <label class="fld"><span data-i18n="gst_gstin">Your GSTIN</span><input id="gGstin" class="in" maxlength="15" autocapitalize="characters"></label>
+    <label class="fld"><span data-i18n="gst_addr">Your shop address</span><input id="gAddr" class="in" maxlength="200"></label>
+    <label class="fld"><span data-i18n="gst_hsn">HSN/SAC code</span><input id="gHsn" class="in" inputmode="numeric" maxlength="8"></label>
+    <label class="fld"><span data-i18n="gst_rate">GST rate (%)</span><input id="gRate" class="in" inputmode="decimal" maxlength="5"></label>
+    <label class="fld"><span data-i18n="gst_pos">Place of supply</span><select id="gPos" class="in"></select></label>
+    <div class="fld"><span data-i18n="gst_incl">Is the amount already including GST?</span>
+      <label class="check"><input type="radio" name="gIncl" value="1"> <span data-i18n="yes">Yes</span></label>
+      <label class="check"><input type="radio" name="gIncl" value="0"> <span data-i18n="no">No</span></label></div>
+    <label class="fld"><span data-i18n="gst_cgstin">Customer GSTIN (optional)</span><input id="gCg" class="in" maxlength="15" autocapitalize="characters"></label>
+  </div>
+  <p id="rcpMsg" class="err" role="alert"></p>
+  <div class="row end"><button class="btn ghost" data-close data-i18n="cancel">Cancel</button><button class="btn primary" id="rcpGo" data-i18n="gen_receipt">Create receipt</button></div>
+</dialog>
+
+<dialog id="pdfDlg" class="dlg">
+  <iframe id="pdfFrame" title="PDF preview" src="about:blank"></iframe>
+  <div class="row end"><button class="btn ghost" id="pdfPrint" data-i18n="print">Print</button><a class="btn primary" id="pdfDownload" href="#" data-i18n="download">Download</a><button class="btn ghost" data-close data-i18n="close">Close</button></div>
+</dialog>
+
+<dialog id="dailyDlg" class="dlg small"><div id="dailyBody"></div>
+  <div class="row end"><a class="btn ghost" id="dailyPdf" href="#" data-i18n="export_pdf">PDF</a><button class="btn primary" data-close data-i18n="close">Close</button></div></dialog>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/khata.js') }}"></script>
+<script src="{{ url_for('static', filename='js/receipts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

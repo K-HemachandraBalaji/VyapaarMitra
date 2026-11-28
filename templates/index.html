@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block page %}index{% endblock %}
+{% block body %}
+<main class="welcome">
+  <div class="welcome-in">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="6" fill="#1b7f46"/><path d="M16 6v52" stroke="#12351f" stroke-width="3"/><path d="M26 22h22M26 31h22M26 40h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <h1>VyapaarMitra</h1>
+    <p class="tag" data-i18n="tagline">Your Business, Your Language, Your Assistant.</p>
+
+    <section id="langStep">
+      <h2 data-i18n="choose_lang">Choose your language</h2>
+      <div class="lang-grid">
+        <button class="lang-btn" data-lang="te">తెలుగు<small>Telugu</small></button>
+        <button class="lang-btn" data-lang="hi">हिन्दी<small>Hindi</small></button>
+        <button class="lang-btn" data-lang="en">English<small>English</small></button>
+      </div>
+    </section>
+
+    <section id="pathStep" hidden>
+      <h2 id="who" data-i18n="who_are_you"></h2>
+      <div class="path-grid">
+        <a class="btn primary xl" href="/login" data-i18n="existing_vendor">Existing vendor</a>
+        <a class="btn light xl" href="/register" data-i18n="new_vendor">New vendor</a>
+      </div>
+      <button class="link-btn" id="changeLang" data-i18n="change_lang">Change language</button>
+      <p class="tts-note" hidden></p>
+    </section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

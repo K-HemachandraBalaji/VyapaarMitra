@@ -1,0 +1,29 @@
+<div id="vf" class="card vf">
+  <p class="muted"><span id="progress"></span></p>
+  <div class="bar"><i id="bar"></i></div>
+  <h2 data-role="question" class="q"></h2>
+  <div class="mic-row">
+    <button type="button" class="mic" data-role="mic" data-i18n-title="tap_speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V22h1.5v-3.04A7.5 7.5 0 0 0 19.5 11.5z"/></svg></button>
+    <span class="status" data-role="status" data-state="idle"></span>
+  </div>
+  <p class="tts-note" hidden></p>
+  <p class="err" data-role="error" role="alert" hidden></p>
+  <div class="chips" data-role="choices" hidden></div>
+  <div class="heard" data-role="heard" hidden>
+    <p><span class="muted" data-i18n="heard">I heard</span></p>
+    <p class="heard-text" data-role="heardText"></p>
+    <div class="row">
+      <button type="button" class="btn primary lg" data-role="yes" data-i18n="yes">Yes</button>
+      <button type="button" class="btn ghost lg" data-role="again" data-i18n="again">Say again</button>
+      <button type="button" class="btn ghost lg" data-role="edit" data-i18n="edit">Type instead</button>
+    </div>
+  </div>
+  <div class="row" data-role="editBox" hidden>
+    <input class="in" data-role="editInput" data-i18n-ph="type_here" autocomplete="off">
+    <button type="button" class="btn primary" data-role="editSave" data-i18n="confirm">Confirm</button>
+  </div>
+  <div class="row between nav">
+    <button type="button" class="btn ghost" data-role="back" data-i18n="back" hidden>Back</button>
+    <button type="button" class="btn ghost" data-role="skip" data-i18n="skip" hidden>Skip</button>
+  </div>
+</div>

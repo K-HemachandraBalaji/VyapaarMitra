@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page %}register{% endblock %}
+{% block body %}
+<header class="top simple"><a class="brand" href="/">VyapaarMitra</a><select id="langSel" class="in sm" aria-label="Language"><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="en">English</option></select></header>
+<main class="narrow">
+  <h1 data-i18n="reg_title">New vendor registration</h1>
+  {% include "_voicefield.html" %}
+
+  <div id="pinStep" class="card" hidden>
+    <h2 id="qPin" class="q"></h2>
+    <label class="fld"><span data-i18n="pin_label">Choose a 4-digit PIN</span>
+      <input id="pin1" class="in pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password"></label>
+    <label class="fld"><span data-i18n="pin2_label">Type the PIN again</span>
+      <input id="pin2" class="in pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password"></label>
+    <p class="muted" data-i18n="pin_note"></p><p id="pinErr" class="err" role="alert"></p>
+    <div class="row between"><button class="btn ghost" id="pinBack" data-i18n="back">Back</button><button class="btn primary lg" id="pinNext" data-i18n="continue">Continue</button></div>
+  </div>
+
+  <div id="review" class="card" hidden>
+    <h2 class="q" data-i18n="review_title">Please check your details</h2>
+    <div id="reviewList"></div>
+    <p id="createMsg" class="err" role="alert"></p>
+    <div class="row between"><button class="btn ghost" id="reviewBack" data-i18n="back">Back</button><button class="btn primary lg" id="createBtn" data-i18n="create_account">Create my account</button></div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

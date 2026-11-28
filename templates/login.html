@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page %}login{% endblock %}
+{% block body %}
+<header class="top simple"><a class="brand" href="/">VyapaarMitra</a><select id="langSel" class="in sm" aria-label="Language"><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="en">English</option></select></header>
+<main class="narrow">
+  <h1 data-i18n="login_title">Vendor login</h1>
+  {% include "_voicefield.html" %}
+
+  <div id="acct" class="card" hidden>
+    <h2 class="q" data-i18n="acct_ask">Is this your account?</h2>
+    <div id="acctCard" class="acct-card"></div>
+    <div class="row"><button class="btn primary lg" id="acctYes" data-i18n="yes">Yes</button><button class="btn ghost lg" id="acctNo" data-i18n="not_me">No, try again</button></div>
+  </div>
+
+  <div id="pinStep" class="card" hidden>
+    <form id="loginForm" autocomplete="off">
+      <label class="fld"><span data-i18n="enter_pin">Enter your 4-digit PIN</span>
+        <input id="pin" class="in pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password"></label>
+      <p id="pinErr" class="err" role="alert"></p>
+      <button class="btn primary lg block" id="loginBtn" type="submit" data-i18n="login_btn">Log in</button>
+    </form>
+    <p><a href="#" id="forgot" data-i18n="forgot_pin">Forgot PIN?</a></p>
+    <p id="recoveryMsg" class="note" hidden></p>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}
