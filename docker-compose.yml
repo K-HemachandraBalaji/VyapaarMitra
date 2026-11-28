@@ -1,0 +1,34 @@
+# Start everything with one command:   docker compose up --build
+# Then open http://localhost:5000
+# No secret keys are needed to start. Without GROQ_API_KEY / GEMINI_API_KEY the
+# voice features show a "key not set" message; the rest of the app works.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      # Local MongoDB from this file by default. Use your Atlas URI instead if you like.
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-vyapaarmitra}
+      # Optional keys: read from your shell or a local .env file, empty by default.
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_STT_MODEL: ${GROQ_STT_MODEL:-whisper-large-v3-turbo}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      SESSION_MINUTES: ${SESSION_MINUTES:-30}
+
+volumes:
+  mongo_data:
