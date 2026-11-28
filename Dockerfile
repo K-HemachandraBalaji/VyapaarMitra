@@ -18,4 +18,4 @@ COPY . .
 EXPOSE 5000
 
 # wsgi.py prepares the database in the background, so the site opens immediately.
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "120", "wsgi:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--timeout", "120", "wsgi:app"]
